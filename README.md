@@ -8,4 +8,4 @@
 5. Select the `main` branch and `/ (root)`, then save.
 6. GitHub will provide the public portfolio URL after deployment.
 
-The LinkedIn and resume links are already configured. The deck construction video has been compressed for web delivery.
+The LinkedIn and resume links are already configured. Project media includes the whiskey-table demonstration video and deck construction imagery.

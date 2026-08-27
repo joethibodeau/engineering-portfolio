@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Engineering portfolio of Joseph Thibodeau, University of Virginia Aerospace Engineering student." />
+  <title>Joseph Thibodeau | Engineering Portfolio</title>
+  <style>
+    :root {
+      --bg: #08111f;
+      --bg-2: #0d1828;
+      --card: rgba(17, 31, 49, 0.82);
+      --card-strong: #111f31;
+      --text: #eef4fa;
+      --muted: #aebdcb;
+      --line: rgba(180, 201, 219, 0.16);
+      --accent: #5fb4e8;
+      --accent-2: #9bd8ff;
+      --max: 1180px;
+      --radius: 20px;
+      --shadow: 0 20px 55px rgba(0, 0, 0, .28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 80% 0%, rgba(44, 112, 160, .22), transparent 36%),
+        radial-gradient(circle at 0% 30%, rgba(40, 91, 128, .14), transparent 32%),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, video { max-width: 100%; display: block; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 36px)); margin: 0 auto; }
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(8,17,31,.78);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { height: 68px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { font-weight: 800; letter-spacing: .02em; }
+    .nav-links { display:flex; align-items:center; gap:22px; color:var(--muted); font-size:.94rem; }
+    .nav-links a:hover { color:var(--text); }
+    .resume-link { padding:9px 14px; border:1px solid rgba(95,180,232,.45); border-radius:999px; color:var(--text)!important; background:rgba(95,180,232,.08); }
+    .hero { padding: 96px 0 68px; }
+    .hero-grid { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(260px,.55fr); gap:56px; align-items:center; }
+    .hero-headshot { width:100%; max-width:390px; justify-self:end; aspect-ratio:4/5; object-fit:cover; object-position:center 25%; border-radius:18px; border:1px solid var(--line); box-shadow:0 24px 70px rgba(0,0,0,.32); }
+    .eyebrow { color:var(--accent-2); text-transform:uppercase; letter-spacing:.14em; font-weight:800; font-size:.76rem; }
+    h1 { font-size:clamp(3rem, 8vw, 6.4rem); letter-spacing:-.055em; line-height:.94; margin:18px 0 24px; max-width:980px; }
+    .hero p { max-width:790px; color:var(--muted); font-size:clamp(1.05rem, 2vw, 1.28rem); margin:0; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border-radius:12px; font-weight:750; border:1px solid var(--line); background:rgba(255,255,255,.04); }
+    .btn.primary { background:var(--accent); color:#06111b; border-color:transparent; }
+    .btn:hover { transform:translateY(-1px); }
+    .quick-facts { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:58px; }
+    .fact { padding:18px; border:1px solid var(--line); border-radius:16px; background:rgba(255,255,255,.025); }
+    .fact strong { display:block; font-size:1.02rem; }
+    .fact span { color:var(--muted); font-size:.88rem; }
+    section { padding:72px 0; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:30px; margin-bottom:30px; }
+    .section-head h2 { margin:7px 0 0; font-size:clamp(2rem,4vw,3.2rem); letter-spacing:-.035em; }
+    .section-head p { color:var(--muted); max-width:620px; margin:0; }
+    .project-shell { border:1px solid var(--line); border-radius:28px; overflow:hidden; background:linear-gradient(145deg, rgba(17,31,49,.92), rgba(11,22,37,.92)); box-shadow:var(--shadow); }
+    .project-hero { display:grid; grid-template-columns:1.05fr .95fr; min-height:520px; }
+    .project-hero .copy { padding:48px; display:flex; flex-direction:column; justify-content:center; }
+    .project-hero .media { min-height:420px; background:#050a11; }
+    .project-hero .media img { width:100%; height:100%; object-fit:cover; }
+    .project-kicker { color:var(--accent-2); font-size:.76rem; text-transform:uppercase; font-weight:850; letter-spacing:.12em; }
+    .project-hero h3 { margin:12px 0 18px; font-size:clamp(2.2rem,5vw,4.2rem); line-height:1; letter-spacing:-.045em; }
+    .project-hero p { color:var(--muted); font-size:1.03rem; }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+    .tag { padding:7px 10px; border-radius:999px; border:1px solid var(--line); color:#d5e2ec; font-size:.78rem; background:rgba(255,255,255,.025); }
+    .project-content { padding:42px 48px 52px; border-top:1px solid var(--line); }
+    .content-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+    .text-card { padding:25px; border-radius:18px; border:1px solid var(--line); background:rgba(255,255,255,.025); }
+    .text-card h4 { margin:0 0 10px; font-size:1.12rem; }
+    .text-card p { margin:0; color:var(--muted); }
+    .steps { margin:0; padding-left:20px; color:var(--muted); }
+    .steps li { margin:8px 0; }
+    .subhead { margin:46px 0 18px; }
+    .subhead h4 { font-size:1.45rem; margin:0 0 6px; }
+    .subhead p { color:var(--muted); margin:0; max-width:780px; }
+    .gallery { display:grid; grid-template-columns:repeat(12, 1fr); gap:12px; }
+    figure { margin:0; }
+    .gallery figure { position:relative; overflow:hidden; border:1px solid var(--line); border-radius:16px; background:#050a11; cursor:zoom-in; }
+    .gallery figure.span-6 { grid-column:span 6; }
+    .gallery figure.span-4 { grid-column:span 4; }
+    .gallery figure.span-8 { grid-column:span 8; }
+    .gallery figure.span-12 { grid-column:span 12; }
+    .gallery img { width:100%; height:100%; min-height:260px; object-fit:cover; transition:transform .25s ease; }
+    .gallery figure.plan img { object-fit:contain; background:#f7f7f4; }
+    .gallery figure:hover img { transform:scale(1.018); }
+    figcaption { position:absolute; left:0; right:0; bottom:0; padding:24px 15px 12px; background:linear-gradient(transparent, rgba(0,0,0,.82)); font-size:.82rem; color:#edf5fb; }
+    .demo-grid { display:grid; grid-template-columns:.7fr 1.3fr; gap:14px; }
+    .demo-card { border:1px solid var(--line); border-radius:18px; overflow:hidden; background:#050a11; }
+    .demo-card img, .demo-card video { width:100%; height:100%; max-height:620px; object-fit:contain; background:#050a11; }
+    .demo-caption { padding:14px 16px; color:var(--muted); font-size:.86rem; border-top:1px solid var(--line); }
+    .design-note { margin-top:18px; padding:16px 18px; border-left:3px solid var(--accent); background:rgba(95,180,232,.06); color:var(--muted); border-radius:0 10px 10px 0; }
+    .mini-projects { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+    .mini-project { border:1px solid var(--line); border-radius:20px; padding:28px; background:var(--card); }
+    .mini-project h3 { margin:7px 0 12px; font-size:1.55rem; }
+    .mini-project p { color:var(--muted); margin:0; }
+    .skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .skill-card { border:1px solid var(--line); border-radius:18px; padding:24px; background:rgba(255,255,255,.025); }
+    .skill-card h3 { margin:0 0 10px; font-size:1rem; }
+    .skill-card p { color:var(--muted); margin:0; }
+    .contact { text-align:center; padding:90px 0 100px; }
+    .contact h2 { font-size:clamp(2.3rem,5vw,4.2rem); letter-spacing:-.045em; margin:10px auto 18px; }
+    .contact p { color:var(--muted); max-width:620px; margin:0 auto 28px; }
+    footer { border-top:1px solid var(--line); padding:24px 0 34px; color:var(--muted); font-size:.86rem; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; }
+    .lightbox { position:fixed; inset:0; display:none; place-items:center; z-index:100; background:rgba(0,0,0,.92); padding:26px; }
+    .lightbox.open { display:grid; }
+    .lightbox img { max-height:88vh; max-width:94vw; object-fit:contain; border-radius:10px; }
+    .lightbox button { position:absolute; top:18px; right:18px; width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.25); background:rgba(0,0,0,.4); color:white; font-size:1.4rem; cursor:pointer; }
+    @media (max-width: 900px) {
+      .nav-links a:not(.resume-link) { display:none; }
+      .quick-facts { grid-template-columns:repeat(2,1fr); }
+      .project-hero { grid-template-columns:1fr; }
+      .hero-grid { grid-template-columns:1fr; gap:34px; }
+      .hero-headshot { justify-self:start; max-width:310px; }
+      .project-hero .copy { padding:34px 26px; }
+      .project-hero .media { min-height:360px; }
+      .project-content { padding:34px 24px 42px; }
+      .content-grid, .demo-grid, .skills-grid { grid-template-columns:1fr; }
+      .mini-projects { grid-template-columns:1fr; }
+      .gallery figure.span-4, .gallery figure.span-6, .gallery figure.span-8 { grid-column:span 12; }
+      .gallery img { min-height:220px; max-height:620px; }
+      .section-head { align-items:start; flex-direction:column; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding-top:70px; }
+      .quick-facts { grid-template-columns:1fr; }
+      .nav-inner { height:62px; }
+      .brand { font-size:.9rem; }
+      .resume-link { font-size:.85rem; }
+      .footer-inner { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">JOSEPH THIBODEAU</a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <a class="resume-link" href="assets/docs/Joseph-Thibodeau-Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+        <div class="eyebrow">Aerospace Engineering • Design • Analysis • Fabrication</div>
+        <h1>Engineering from first sketch to finished hardware.</h1>
+        <p>I am an Aerospace Engineering student at the University of Virginia focused on turning technical ideas into working systems. My projects span mechatronics, structural design, fluid systems, controls, additive manufacturing, and hands-on construction.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#projects">View Projects</a>
+          <a class="btn" href="assets/docs/Joseph-Thibodeau-Resume.pdf" target="_blank" rel="noopener">View Resume</a>
+          <a class="btn" href="https://www.linkedin.com/in/joethibodeauuva" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+          </div>
+          <img class="hero-headshot" src="assets/images/joseph-headshot.jpeg" alt="Joseph Thibodeau professional headshot">
+        </div>
+        <div class="quick-facts">
+          <div class="fact"><strong>University of Virginia</strong><span>B.S. Aerospace Engineering • Expected 2028</span></div>
+          <div class="fact"><strong>Engineering Business Minor</strong><span>McIntire School of Commerce</span></div>
+          <div class="fact"><strong>Design + Build</strong><span>CAD, analysis, controls, fabrication, testing</span></div>
+          <div class="fact"><strong>Hands-On Leadership</strong><span>Technical projects, organizations, and field construction</span></div>
+        </div>
+      </div>
+    </header>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Featured Engineering Work</div><h2>Projects</h2></div>
+          <p>Selected projects are documented with the design decisions, technical details, build process, and final results—not just the finished product.</p>
+        </div>
+
+        <article class="project-shell" id="whiskey-table">
+          <div class="project-hero">
+            <div class="copy">
+              <div class="project-kicker">Mechatronics • Controls • Fluid Systems</div>
+              <h3>Automated Robotic Bartender Table</h3>
+              <p>Designed and built a custom furniture-integrated beverage dispensing system that hides the mechanical system inside a conventional end table. The project combines an ESP32 control architecture, motorized gantry, linear actuator, pump-driven fluid system, user interface, homing/safety logic, custom 3D-printed components, and voice-control integration.</p>
+              <div class="tags">
+                <span class="tag">SOLIDWORKS</span><span class="tag">ESP32</span><span class="tag">Mechatronics</span><span class="tag">FDM Printing</span><span class="tag">Motor Control</span><span class="tag">Fluid Handling</span><span class="tag">Woodworking</span>
+              </div>
+            </div>
+            <div class="media"><img src="assets/images/whiskey-finished.webp" alt="Completed automated bartender end table" /></div>
+          </div>
+
+          <div class="project-content">
+            <div class="content-grid">
+              <div class="text-card">
+                <h4>Project Objective</h4>
+                <p>Create a fully integrated robotic dispensing system that remains visually unobtrusive when idle. A drinking glass rests on a flush coaster at the top of the table; the internal mechanism lowers, positions the glass for dispensing, and returns it to the tabletop after the programmed pour.</p>
+              </div>
+              <div class="text-card">
+                <h4>End-to-End Ownership</h4>
+                <p>I developed the system from concept through mechanical design, CAD, electronics, embedded controls, fluid routing, 3D printing, furniture modification, assembly, debugging, calibration, and final integration. The project also received UVA VentureForward entrepreneurial funding after technical design review and formal engineering documentation.</p>
+              </div>
+            </div>
+
+            <div class="subhead"><h4>System Demonstration</h4><p>The animated sequence shows the flush coaster/gantry mechanism moving the glass between the tabletop and the dispensing position.</p></div>
+            <div class="demo-grid">
+              <div class="demo-card"><video src="assets/video/whiskey-table-demo.mp4" controls playsinline preload="metadata" aria-label="Video demonstration of bartender table coaster moving"></video><div class="demo-caption">Automated coaster movement during a functional test.</div></div>
+              <div class="demo-card"><img src="assets/images/whiskey-cad.webp" alt="CAD model of bartender table gantry mechanism" /><div class="demo-caption">Mechanical CAD showing the guided vertical carriage, coaster assembly, drive system, and supporting components.</div></div>
+            </div>
+
+            <div class="subhead"><h4>Mechanical Design</h4><p>The mechanism was designed around the confined geometry of an existing furniture enclosure, requiring compact packaging and coordinated motion between multiple subsystems.</p></div>
+            <div class="content-grid">
+              <div class="text-card"><h4>Vertical Gantry</h4><p>A NEMA 17 stepper-driven mechanism moves the glass vertically on guided rods. Homing and position logic use limit switches, while software-controlled acceleration and deceleration reduce abrupt motion near travel limits.</p></div>
+              <div class="text-card"><h4>Dispensing Positioning</h4><p>A compact linear actuator positions the dispensing interface after the glass reaches the lower station. Control logic sequences the actuator, pump, and gantry so that components are returned to a safe position before vertical motion resumes.</p></div>
+            </div>
+
+            <div class="subhead"><h4>Electronics & Embedded Controls</h4><p>The control enclosure integrates logic, motor control, power conversion, switching, and removable connectors into a serviceable package.</p></div>
+            <div class="gallery">
+              <figure class="span-6" data-full="assets/images/whiskey-electronics-top.webp"><img src="assets/images/whiskey-electronics-top.webp" alt="Top view of ESP32 electronics enclosure" /><figcaption>ESP32 control enclosure integrating relay switching, stepper control, power conversion, and removable wiring connections.</figcaption></figure>
+              <figure class="span-6" data-full="assets/images/whiskey-electronics-angle.webp"><img src="assets/images/whiskey-electronics-angle.webp" alt="Angled view of custom electronics enclosure" /><figcaption>In-progress integration view showing the custom 3D-printed enclosure and internal electronics packaging.</figcaption></figure>
+            </div>
+            <div class="design-note">The control system integrates an ESP32, relays, stepper driver, rotary encoder, OLED interface, homing inputs, safety/interlock logic, and voice-control capability. The enclosure and internal layout were designed for compact installation and service access.</div>
+
+            <div class="subhead"><h4>Food-Safe Fluid Handling</h4><p>The fluid system was treated as a separate engineering subsystem, with attention to material compatibility, sealing, pressure equalization, and evaporation control.</p></div>
+            <div class="gallery">
+              <figure class="span-12" data-full="assets/images/whiskey-fluid-system.webp"><img src="assets/images/whiskey-fluid-system.webp" alt="Rear compartment containing alcohol-compatible tubing and liquid reservoir" /><figcaption>Rear fluid compartment with sealed reservoir, alcohol-compatible food-safe tubing, pump connections, and controlled make-up-air path.</figcaption></figure>
+            </div>
+            <div class="content-grid" style="margin-top:14px">
+              <div class="text-card"><h4>Material Compatibility</h4><p>All tubing and wetted materials were selected to be food-safe and suitable for contact with alcoholic liquids, preventing the fluid path from relying on general-purpose tubing not intended for beverage use.</p></div>
+              <div class="text-card"><h4>Pressure Equalization & Evaporation</h4><p>Removing liquid from a sealed reservoir requires replacement air. A bubble-airlock arrangement provides a controlled path for make-up air as the reservoir is emptied while avoiding a continuously open container and reducing unnecessary exposure of the alcohol to ambient air.</p></div>
+            </div>
+
+            <div class="subhead"><h4>Engineering Skills Demonstrated</h4></div>
+            <div class="content-grid">
+              <div class="text-card"><h4>Design</h4><p>Mechanical packaging, CAD, tolerance/interface decisions, 3D-printed component design, furniture integration, and fluid-routing layout.</p></div>
+              <div class="text-card"><h4>Integration & Testing</h4><p>Embedded programming, motor sequencing, sensor logic, electrical troubleshooting, pump calibration, iterative prototyping, and full-system testing.</p></div>
+            </div>
+          </div>
+        </article>
+
+        <div style="height:34px"></div>
+
+        <article class="project-shell" id="deck">
+          <div class="project-hero">
+            <div class="copy">
+              <div class="project-kicker">Structural Design • Construction • Electrical Layout</div>
+              <h3>Residential Deck Addition</h3>
+              <p>Personally designed and constructed a large residential deck addition around an existing structure. I developed the structural layout, connection details, stairs, railing system, foundations, electrical/lighting layout, and construction drawings, then built the complete project by hand with one employee.</p>
+              <div class="tags"><span class="tag">Structural Design</span><span class="tag">Technical Drawing</span><span class="tag">Load Paths</span><span class="tag">Code-Driven Design</span><span class="tag">Construction</span><span class="tag">Electrical Layout</span><span class="tag">Project Leadership</span></div>
+            </div>
+            <div class="media"><img src="assets/images/deck-finished-showcase-day.webp" alt="Completed residential deck addition in daylight" /></div>
+          </div>
+
+          <div class="project-content">
+            <div class="content-grid">
+              <div class="text-card"><h4>Complete Design Responsibility</h4><p>I field-measured the existing house, deck, patio, elevations, and available footprint and used those constraints to create the complete addition. The design was developed around applicable Fairfax County residential requirements, with selected details intentionally exceeding minimum requirements.</p></div>
+              <div class="text-card"><h4>Future Loading</h4><p>Selected areas of the framing were additionally reinforced so the homeowners would retain the option to accommodate the substantially higher localized loading associated with a future hot-tub installation.</p></div>
+              <div class="text-card"><h4>Design for Constructability</h4><p>Because I was also responsible for building the deck, the drawings had to translate directly into field work. Member layout, connections, sequencing, clearances, and interfaces with the existing structure were considered during design rather than resolved only after construction began.</p></div>
+              <div class="text-card"><h4>Leadership & Execution</h4><p>I constructed the entire addition by hand with one employee, coordinating demolition, site preparation, framing, stairs, decking, railings, finishing, and lighting installation from the first cut through final completion.</p></div>
+            </div>
+
+            <div class="subhead"><h4>Design Drawings</h4><p>The plan set documents framing geometry, beam/post locations, joist layout, stairs, handrails, footing concepts, and connection details. Homeowner-identifying information has been redacted from the images shown here.</p></div>
+            <div class="gallery">
+              <figure class="span-6 plan" data-full="assets/images/deck-plan-layout.webp"><img src="assets/images/deck-plan-layout.webp" alt="Deck joist, beam and post layout drawing" /><figcaption>Overall joist, beam, post, stair, and existing-deck layout.</figcaption></figure>
+              <figure class="span-6 plan" data-full="assets/images/deck-plan-section.webp"><img src="assets/images/deck-plan-section.webp" alt="Deck structural section drawing" /><figcaption>Structural section showing elevations, posts, beams, bracing, foundations, and the interface with the existing patio/deck.</figcaption></figure>
+              <figure class="span-6 plan" data-full="assets/images/deck-plan-stairs.webp"><img src="assets/images/deck-plan-stairs.webp" alt="Deck stair design drawing" /><figcaption>Stair geometry and landing framing, including total run, stringer length, and dimensional constraints.</figcaption></figure>
+              <figure class="span-6 plan" data-full="assets/images/deck-plan-handrail.webp"><img src="assets/images/deck-plan-handrail.webp" alt="Deck handrail design drawing" /><figcaption>Handrail and guard section with post spacing, rail geometry, baluster arrangement, and connection concept.</figcaption></figure>
+            </div>
+
+            <div class="subhead"><h4>Structural System & Load Path</h4><p>The structural layout transfers deck and occupant loads from the walking surface through the framing and into the supporting foundation system while tying the addition into the existing structure.</p></div>
+            <div class="content-grid">
+              <div class="text-card"><h4>Primary Framing</h4><p>The design uses dimensional-lumber joists, beam lines, ledger/flush-beam conditions, 6×6 posts, and concrete support locations. The plans specify 2×10 joists at 16 in. on center in the primary framed areas and document beam and post relationships.</p></div>
+              <div class="text-card"><h4>Connections & Stability</h4><p>Connection details distinguish between joist-to-ledger/flush-beam conditions and joist-to-dropped-beam conditions using appropriate structural hardware. Diagonal bracing provides additional lateral stability rather than relying only on vertical gravity-load support.</p></div>
+            </div>
+
+            <div class="subhead"><h4>Construction Progression</h4><p>The build sequence shows the project moving from demolition and site preparation into primary framing, stairs, decking, railings, and the completed outdoor space.</p></div>
+            <div class="gallery">
+              <figure class="span-4" data-full="assets/images/deck-demolition.webp"><img src="assets/images/deck-demolition.webp" alt="Deck demolition and site preparation" /><figcaption>Demolition/site preparation at the existing structure.</figcaption></figure>
+              <figure class="span-8" data-full="assets/images/deck-framing-1.webp"><img src="assets/images/deck-framing-1.webp" alt="Primary pressure treated deck framing" /><figcaption>Primary framing showing joists, beam/post system, stairs, and the transition into the existing deck.</figcaption></figure>
+              <figure class="span-8" data-full="assets/images/deck-framing-2.webp"><img src="assets/images/deck-framing-2.webp" alt="Wide view of deck structural framing" /><figcaption>Wide construction view communicating the scale of the new framing and integration with the original deck.</figcaption></figure>
+              <figure class="span-4" data-full="assets/images/deck-decking-rail.webp"><img src="assets/images/deck-decking-rail.webp" alt="Decking and railing installation" /><figcaption>Transition from structural framing into decking, post sleeves, and finished rail components.</figcaption></figure>
+            </div>
+
+            <div class="subhead"><h4>Construction Progress</h4><p>A short field animation provides additional context for the scale and construction state of the project.</p></div>
+            <div class="demo-card"><img src="assets/images/deck-build.gif" alt="Animated field view of the residential deck during construction" /><div class="demo-caption">Field view showing the deck during construction and the scale of the structural work.</div></div>
+
+            <div class="subhead"><h4>Completed Structure</h4><p>The completed project demonstrates the full transition from field measurements and structural planning to a finished outdoor living space. The final installation combines the expanded structural system, composite decking, guardrails, stairs, and the electrical/lighting layout that was designed alongside the framing.</p></div>
+            <div class="gallery">
+              <figure class="span-12" data-full="assets/images/deck-finished-showcase-day.webp"><img src="assets/images/deck-finished-showcase-day.webp" alt="Wide daylight view of completed residential deck addition" /><figcaption>Primary finished view of the completed deck addition, showing the expanded usable area, composite decking, guardrail system, and integration with the existing residence.</figcaption></figure>
+              <figure class="span-12" data-full="assets/images/deck-finished-showcase-lighting.webp"><img src="assets/images/deck-finished-showcase-lighting.webp" alt="Completed deck at night with integrated post-cap lighting" /><figcaption>Finished electrical and lighting system in operation. The post-cap lighting was incorporated into the overall design to provide perimeter illumination while maintaining a consistent finished appearance.</figcaption></figure>
+              <figure class="span-6" data-full="assets/images/deck-finished-wide.webp"><img src="assets/images/deck-finished-wide.webp" alt="Additional daylight view of completed deck" /><figcaption>Additional completed view showing the final decking, railings, stairs, and overall footprint.</figcaption></figure>
+              <figure class="span-6" data-full="assets/images/deck-finished-night.webp"><img src="assets/images/deck-finished-night.webp" alt="Additional nighttime view of completed deck" /><figcaption>Secondary nighttime view of the completed railing and lighting installation.</figcaption></figure>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Additional Technical Work</div><h2>Selected Projects</h2></div><p>Additional work demonstrating aerospace analysis, propulsion design, and engineering iteration.</p></div>
+        <div class="mini-projects">
+          <article class="mini-project"><div class="project-kicker">Propulsion • CAD • Analysis</div><h3>UVA Hybrid Rocket Engine</h3><p>Contributed to the development of UVA Rocketry's first hybrid-fuel rocket engine, supporting combustion-chamber and nozzle research, CAD modeling, pressure-vessel design considerations, liner configuration, and design development for a graphite-nozzle hybrid propulsion system.</p><div class="tags"><span class="tag">Rocket Propulsion</span><span class="tag">SOLIDWORKS</span><span class="tag">Pressure Vessels</span><span class="tag">Nozzle Design</span></div></article>
+          <article class="mini-project"><div class="project-kicker">Experimental Design • Transport Systems</div><h3>Temperature-Sensitive Cell Transporter</h3><p>Developed and iterated a portable transport system for temperature-sensitive mammalian cells. Testing drove redesign decisions involving weight, vibration isolation, carrying configuration, and thermal considerations, illustrating an iterative design-build-test process under real project constraints.</p><div class="tags"><span class="tag">Engineering Design</span><span class="tag">Testing</span><span class="tag">Iteration</span><span class="tag">Prototyping</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Capabilities</div><h2>Engineering Skills</h2></div><p>Tools and technical areas supported by coursework, engineering projects, fabrication work, and applied mechanical experience.</p></div>
+        <div class="skills-grid">
+          <div class="skill-card"><h3>Analysis & Simulation</h3><p>ANSYS Mechanical (FEA), ANSYS Fluent (CFD), MATLAB, Python, ProCAST, mechanics, thermal-fluid analysis, and engineering calculations.</p></div>
+          <div class="skill-card"><h3>CAD & Design</h3><p>SOLIDWORKS CSWA, GD&amp;T, mechanical system design, structural layouts, technical drawings, tolerance/interface design, and design for fabrication.</p></div>
+          <div class="skill-card"><h3>Manufacturing & Fabrication</h3><p>FDM additive manufacturing, woodworking, mechanical assembly, casting experience, electrical integration, troubleshooting, and engine repair/rebuilding.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="eyebrow">Contact</div>
+        <h2>Interested in my work?</h2>
+        <p>My resume contains additional experience, leadership, coursework, and technical qualifications. I am available through email or LinkedIn.</p>
+        <div class="hero-actions" style="justify-content:center">
+          <a class="btn primary" href="mailto:josephdthibodeau@gmail.com">josephdthibodeau@gmail.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/joethibodeauuva" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="assets/docs/Joseph-Thibodeau-Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><span>© 2026 Joseph Thibodeau</span><span>Engineering Portfolio</span></div></footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true"><button aria-label="Close image">×</button><img alt="Expanded project image" /></div>
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = lightbox.querySelector('img');
+    document.querySelectorAll('[data-full]').forEach(item => {
+      item.addEventListener('click', () => {
+        lightboxImg.src = item.dataset.full;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden','false');
+      });
+    });
+    function closeLightbox(){
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden','true');
+      lightboxImg.src = '';
+    }
+    lightbox.querySelector('button').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => { if(e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
